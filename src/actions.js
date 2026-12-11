@@ -23,6 +23,7 @@ const TASK_FULL_PROJECTION = () => [
   'id',
   'entityId',
   'entityString',
+  'relatedRecords(limit: 1) { records { kind id label navigationId benefitPlanId benefitPlanNavigationId } hasNextPage }',
   'source',
   'status',
   'executorActionEvent',
@@ -40,6 +41,7 @@ const TASK_PROJECTION = () => [
   'id',
   'entityId',
   'entityString',
+  'relatedRecords(limit: 1) { records { kind id label navigationId benefitPlanId benefitPlanNavigationId } hasNextPage }',
   'source',
   'status',
   'executorActionEvent',
@@ -54,6 +56,7 @@ const TASK_PROJECTION = () => [
 const TASK_HISTORY_FULL_PROJECTION = () => [
   'id',
   'entityId',
+  'entityString',
   'source',
   'status',
   'executorActionEvent',
@@ -210,5 +213,22 @@ export function resolveTask(task, clientMutationLabel, user, approveOrFail, addi
     formatTaskResolveGQL(task, user, approveOrFail, additionalData),
     ACTION_TYPE.RESOLVE_TASK,
     clientMutationLabel,
+  );
+}
+
+export function fetchTaskRelatedRecords(taskId, offset, limit) {
+  return graphqlWithVariables(
+    `query TaskRelatedRecords($taskId: ID!, $offset: Int!, $limit: Int!) {
+      task(id: $taskId, first: 1) {
+        edges { node {
+          relatedRecords(offset: $offset, limit: $limit) {
+            records { kind id label navigationId benefitPlanId benefitPlanNavigationId }
+            hasNextPage
+          }
+        } }
+      }
+    }`,
+    { taskId, offset, limit },
+    'TASK_RELATED_RECORDS',
   );
 }

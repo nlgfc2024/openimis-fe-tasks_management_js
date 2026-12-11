@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   Searcher,
@@ -14,11 +15,13 @@ import {
 } from '../constants';
 import TaskAllFilter from './TaskAllFilter';
 import { fetchTasks } from '../actions';
-import trimBusinessEvent from '../utils/trimBusinessEvent';
+import formatTaskSource from '../utils/formatTaskSource';
+import TaskRecordLink from './TaskRecordLink';
 
 function TaskAllSearcher({
   rights, showFilters = true,
 }) {
+  const intl = useIntl();
   const history = useHistory();
   const modulesManager = useModulesManager();
   const dispatch = useDispatch();
@@ -54,7 +57,6 @@ function TaskAllSearcher({
   const headers = () => {
     const headers = [
       'task.source',
-      'task.type',
       'task.entity',
       'task.assignee',
       'task.dateCreated',
@@ -67,18 +69,16 @@ function TaskAllSearcher({
   };
 
   const sorts = () => [
-    ['source', true],
-    ['type', true],
-    ['entity', true],
-    ['assignee', true],
+    null,
+    null,
+    ['task_group__code', true],
     ['date_created', true],
     ['status', true],
   ];
 
   const itemFormatters = () => [
-    (task) => task.source,
-    (task) => trimBusinessEvent(task.businessEvent),
-    (task) => task.entityString,
+    (task) => formatTaskSource(intl, task.source),
+    (task) => <TaskRecordLink task={task} />,
     (task) => task?.taskGroup?.code,
     (task) => formatDateTimeFromISO(task?.dateCreated),
     (task) => task.status,
@@ -127,7 +127,7 @@ function TaskAllSearcher({
       })}
       headers={headers}
       columnWidths={[
-        '14%', '18%', '26%', '14%', '16%', undefined,
+        '32%', '28%', '14%', '14%', undefined,
         ...(canViewTasks ? ['48px'] : []),
       ]}
       itemFormatters={itemFormatters}
