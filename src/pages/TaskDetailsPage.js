@@ -12,6 +12,7 @@ import {
 import _ from 'lodash';
 import TaskHeadPanel from '../components/TaskHeadPanel';
 import TaskPreviewPanel from '../components/TaskPreviewPanel';
+import TaskRelatedRecordsPanel from '../components/TaskRelatedRecordsPanel';
 import TaskApprovementPanel from '../components/TaskApprovementPanel';
 import { clearTask, fetchTask, updateTask } from '../actions';
 import { TASK_STATUS as taskStatus, TASK_UPDATE } from '../constants';
@@ -92,7 +93,7 @@ function TaskDetailsPage({
   const panels = () => {
     const panels = [];
     if (!hideBody) {
-      panels.push(TaskPreviewPanel);
+      panels.push(TaskPreviewPanel, TaskRelatedRecordsPanel);
     }
     if (task && isCurrentUserInTaskGroup() && task.status === taskStatus.ACCEPTED) {
       panels.push(TaskApprovementPanel);

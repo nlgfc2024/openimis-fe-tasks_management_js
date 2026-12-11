@@ -13,7 +13,8 @@ import { withTheme, withStyles } from '@material-ui/core/styles';
 import TaskStatusPicker from '../pickers/TaskStatusPicker';
 import TaskGroupPicker from '../pickers/TaskGroupPicker';
 import { TASK_STATUS, TASK_UPDATE } from '../constants';
-import trimBusinessEvent from '../utils/trimBusinessEvent';
+import formatTaskSource from '../utils/formatTaskSource';
+import TaskRecordLink from './TaskRecordLink';
 import TaskHistoryDialog from './dialogs/TaskHistoryDialog';
 
 const styles = (theme) => ({
@@ -64,28 +65,15 @@ class TaskHeadPanel extends FormPanel {
             <TextInput
               module="tasksManagement"
               label="task.source"
-              readOnly={readOnly}
-              value={task?.source}
-              onChange={(source) => this.updateAttribute('source', source)}
+              readOnly
+              value={formatTaskSource(intl, task?.source)}
             />
           </Grid>
           <Grid item xs={3} className={classes.item}>
-            <TextInput
-              module="tasksManagement"
-              label="task.type"
-              readOnly={readOnly}
-              value={trimBusinessEvent(task?.businessEvent)}
-              onChange={(type) => this.updateAttribute('type', type)}
-            />
-          </Grid>
-          <Grid item xs={3} className={classes.item}>
-            <TextInput
-              module="tasksManagement"
-              label="task.entity"
-              readOnly={readOnly}
-              value={task?.entityString}
-              onChange={(entity) => this.updateAttribute('entity', entity)}
-            />
+            <Typography variant="caption">
+              <FormattedMessage module="tasksManagement" id="task.entity" />
+            </Typography>
+            <TaskRecordLink task={task} />
           </Grid>
           <Grid item xs={3} className={classes.item}>
             <TaskGroupPicker
