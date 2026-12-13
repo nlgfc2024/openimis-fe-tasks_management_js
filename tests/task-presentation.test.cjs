@@ -6,7 +6,14 @@ const Module = require('node:module');
 const babel = require('@babel/core');
 
 const root = path.resolve(__dirname, '..');
-const messages = require('../src/translations/en.json');
+const defaultMessages = require('../src/translations/en.json');
+// Product language packs override the module's neutral English defaults.
+const messages = {
+  ...defaultMessages,
+  'tasksManagement.task.source.payroll': 'Approve a beneficiary payment batch',
+  'tasksManagement.task.source.BeneficiaryService': 'Review a person’s Program enrolment',
+  'tasksManagement.task.source.calcrule_attendance_grant.plan_approval': 'Approve beneficiary business plans and grant amounts',
+};
 const references = {
   'individual.route.individual': 'individuals/individual',
   'individual.route.group': 'groups/group',
@@ -64,6 +71,19 @@ const TaskSourcePicker = require('../src/pickers/TaskSourcePicker').default;
 const { formatTaskGroupGQL, fetchTaskRelatedRecords } = require('../src/actions');
 const { TASK_AVAILABLE_SOURCES } = require('../src/constants');
 
+Module._load = originalLoad;
+require.extensions['.js'] = originalJS;
+
+test('module defaults remain neutral while product language overrides are rendered', () => {
+  assert.equal(defaultMessages['tasksManagement.task.source'], 'Source');
+  assert.equal(defaultMessages['tasksManagement.task.entity'], 'Entity');
+  assert.equal(defaultMessages['tasksManagement.TaskSourcePicker.label'], 'Task Sources');
+  assert.equal(defaultMessages['tasksManagement.task.source.payroll'], 'Payroll');
+  const defaultIntl = { formatMessage: ({ id, defaultMessage }) => defaultMessages[id] || defaultMessage };
+  assert.equal(formatSource(defaultIntl, 'payroll'), 'Payroll');
+  assert.equal(formatSource(intl, 'payroll'), 'Approve a beneficiary payment batch');
+});
+
 test('all 17 sources have readable descriptions, including dotted codes and unknown-source fallback', () => {
   assert.equal(TASK_AVAILABLE_SOURCES.length, 17);
   for (const source of TASK_AVAILABLE_SOURCES) {
@@ -91,7 +111,7 @@ test('all task list surfaces remove Type and keep headers, cells and widths alig
 test('translated source options keep raw identifiers when task-group settings are saved', () => {
   const picker = TaskSourcePicker({ value: [], onChange() {} });
   const option = picker.props.options[0];
-  assert.equal(picker.props.getOptionLabel(option), 'Review a person’s programme enrolment');
+  assert.equal(picker.props.getOptionLabel(option), 'Review a person’s Program enrolment');
   assert.equal(option.name, 'BeneficiaryService');
   const payload = formatTaskGroupGQL({ taskSources: [option] });
   assert.ok(payload.includes('taskSources: ["BeneficiaryService"]'));
