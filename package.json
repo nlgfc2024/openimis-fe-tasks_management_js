@@ -14,7 +14,8 @@
     "build": "rollup -c",
     "start": "rollup -c -w",
     "format": "prettier src -w",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "test": "node tests/task-presentation.test.cjs"
   },
   "peerDependencies": {
     "react-intl": "^5.8.1"

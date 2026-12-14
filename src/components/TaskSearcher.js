@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   Searcher,
@@ -14,11 +15,13 @@ import {
 } from '../constants';
 import TaskFilter from './TaskFilter';
 import { fetchTasks } from '../actions';
-import trimBusinessEvent from '../utils/trimBusinessEvent';
+import formatTaskSource from '../utils/formatTaskSource';
+import TaskRecordLink from './TaskRecordLink';
 
 function TaskSearcher({
-  rights, contribution, entityId, entityIds, showFilters = true,
+  rights = [], contribution, entityId, entityIds, relatedRecordKind, relatedRecordId, showFilters = true,
 }) {
+  const intl = useIntl();
   const history = useHistory();
   const modulesManager = useModulesManager();
   const dispatch = useDispatch();
@@ -54,7 +57,6 @@ function TaskSearcher({
   const headers = () => {
     const headers = [
       'task.source',
-      'task.type',
       'task.entity',
       'task.assignee',
       'task.dateCreated',
@@ -67,18 +69,16 @@ function TaskSearcher({
   };
 
   const sorts = () => [
-    ['source', true],
-    ['type', true],
-    ['entity', true],
-    ['assignee', true],
+    null,
+    null,
+    ['task_group__code', true],
     ['date_created', true],
     ['status', true],
   ];
 
   const itemFormatters = () => [
-    (task) => task.source,
-    (task) => trimBusinessEvent(task.businessEvent),
-    (task) => task.entityString,
+    (task) => formatTaskSource(intl, task.source),
+    (task) => <TaskRecordLink task={task} />,
     (task) => task?.taskGroup?.code,
     (task) => formatDateTimeFromISO(task?.dateCreated),
     (task) => task.status,
@@ -100,10 +100,16 @@ function TaskSearcher({
         filter: 'isDeleted: false',
       },
     };
-    if (contribution?.taskSource) {
+    if (contribution?.taskSource?.length === 1) {
       filters.source = {
+        value: contribution.taskSource[0],
+        filter: `source: "${contribution.taskSource[0]}"`,
+      };
+    }
+    if (contribution?.taskSource?.length > 1) {
+      filters.sources = {
         value: contribution.taskSource,
-        filter: `source: "${contribution.taskSource}"`,
+        filter: `sources: [${contribution.taskSource.map((source) => `"${source}"`).join(', ')}]`,
       };
     }
     if (entityId) {
@@ -116,6 +122,16 @@ function TaskSearcher({
       filters.entityIds = {
         value: entityIds,
         filter: `entityIds: [${entityIds.map((id) => `"${id}"`)}]`,
+      };
+    }
+    if (relatedRecordKind && relatedRecordId) {
+      filters.relatedRecordKind = {
+        value: relatedRecordKind,
+        filter: `relatedRecordKind: "${relatedRecordKind}"`,
+      };
+      filters.relatedRecordId = {
+        value: relatedRecordId,
+        filter: `relatedRecordId: "${relatedRecordId}"`,
       };
     }
     return filters;
@@ -145,7 +161,7 @@ function TaskSearcher({
       })}
       headers={headers}
       columnWidths={[
-        '14%', '18%', '26%', '14%', '16%', undefined,
+        '32%', '28%', '14%', '14%', undefined,
         ...(canViewTasks ? ['48px'] : []),
       ]}
       itemFormatters={itemFormatters}

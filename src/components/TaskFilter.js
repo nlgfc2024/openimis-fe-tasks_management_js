@@ -43,20 +43,15 @@ function TaskFilter({
   return (
     <Grid container className={classes.form}>
       <Grid item xs={3} className={classes.item}>
-        <TextInput
-          module={MODULE_NAME}
-          label="task.source"
-          value={filterTextFieldValue('source')}
-          onChange={onChangeStringFilter('source', CONTAINS_LOOKUP)}
-          readOnly
-        />
-      </Grid>
-      <Grid item xs={3} className={classes.item}>
-        <TextInput
-          module={MODULE_NAME}
-          label="task.type"
-          value={filterTextFieldValue('type')}
-          onChange={onChangeStringFilter('businessEvent', CONTAINS_LOOKUP)}
+        <PublishedComponent
+          pubRef="tasksManagement.taskSourcesPicker"
+          withLabel
+          withNull
+          nullLabel={formatMessage(intl, MODULE_NAME, 'defaultValue.any')}
+          value={filterValue('source')}
+          onChange={(value) => onChangeFilters([{
+            id: 'source', value, filter: value ? `source: "${value}"` : EMPTY_STRING,
+          }])}
         />
       </Grid>
       <Grid item xs={3} className={classes.item}>
@@ -86,7 +81,7 @@ function TaskFilter({
           pubRef="tasksManagement.taskStatusPicker"
           module={MODULE_NAME}
           withLabel
-          nullLabel={formatMessage(intl, MODULE_NAME, 'any')}
+          nullLabel={formatMessage(intl, MODULE_NAME, 'defaultValue.any')}
           withNull
           value={filterValue('status')}
           onChange={(value) => onChangeFilters([

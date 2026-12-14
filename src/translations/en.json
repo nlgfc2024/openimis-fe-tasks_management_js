@@ -94,5 +94,16 @@
   "tasks_management.gql_task_create_perms": "Tasks Management | Task Create",
   "tasks_management.gql_task_update_perms": "Tasks Management | Task Update",
   "tasks_management.gql_task_delete_perms": "Tasks Management | Task Delete",
-  "tasks_management.gql_task_search_all_perms": "Tasks Management | Task Search All"
+  "tasks_management.gql_task_search_all_perms": "Tasks Management | Task Search All",
+  "tasksManagement.task.source.import_group_valid_items": "Import Group Valid Items",
+  "tasksManagement.task.source.appraisal": "Appraisal",
+  "tasksManagement.task.source.calcrule_attendance_grant.plan_approval": "Calculation Rule: Attendance Grant Plan Approval",
+  "tasksManagement.task.source.PaymentCycleService": "Payment Cycle Service",
+  "tasksManagement.task.source.CreateDeduplicationPaymentReviewTasksService": "Create Deduplication Payment Review Tasks Service",
+  "tasksManagement.task.relatedRecords": "Related records",
+  "tasksManagement.task.relatedRecords.empty": "No accessible related records",
+  "tasksManagement.task.relatedRecords.more": "View related records",
+  "tasksManagement.task.relatedRecords.previous": "Previous",
+  "tasksManagement.task.relatedRecords.next": "Next",
+  "tasksManagement.task.relatedRecords.error": "Unable to load related records"
 }

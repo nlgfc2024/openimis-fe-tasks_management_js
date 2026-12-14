@@ -72,15 +72,20 @@ export const TASK_AVAILABLE_SOURCES = [
   'IndividualService',
   'GroupIndividualService',
   'CreateGroupAndMoveIndividualService',
-  'BenefitPlanService',
-  'BeneficiaryService',
-  'calcrule_social_protection',
+  'import_group_valid_items',
   'import_valid_items',
+  'BeneficiaryService',
+  'CreateDeduplicationReviewTasksService',
+  'appraisal',
+  'BenefitPlanService',
+  'calcrule_attendance_grant.plan_approval',
+  'calcrule_social_protection',
+  'PaymentCycleService',
   'payroll',
+  'CreateDeduplicationPaymentReviewTasksService',
   'payroll_reconciliation',
   'payroll_reject',
-  'payroll_delete',
-  'CreateDeduplicationReviewTasksService',
+  'payroll_delete'
 ];
 
 export const TASK_AVAILABLE_TYPES = [

@@ -47,7 +47,7 @@ function TaskHistoryFilter({
           pubRef="tasksManagement.taskSourcesPicker"
           module={MODULE_NAME}
           withLabel
-          nullLabel={formatMessage(intl, MODULE_NAME, 'any')}
+          nullLabel={formatMessage(intl, MODULE_NAME, 'defaultValue.any')}
           withNull
           value={filterValue('source')}
           onChange={(value) => onChangeFilters([
@@ -57,17 +57,6 @@ function TaskHistoryFilter({
               filter: value ? `source: "${value}"` : EMPTY_STRING,
             },
           ])}
-        />
-      </Grid>
-      <Grid item xs={3} className={classes.item}>
-        <PublishedComponent
-          pubRef="tasksManagement.taskTypesPicker"
-          module={MODULE_NAME}
-          withLabel
-          nullLabel={formatMessage(intl, MODULE_NAME, 'any')}
-          withNull
-          value={filterValue('businessEvent')}
-          onChange={onChangeStringFilter('businessEvent', CONTAINS_LOOKUP)}
         />
       </Grid>
       <Grid item xs={3} className={classes.item}>
@@ -97,7 +86,7 @@ function TaskHistoryFilter({
           pubRef="tasksManagement.taskStatusPicker"
           module={MODULE_NAME}
           withLabel
-          nullLabel={formatMessage(intl, MODULE_NAME, 'any')}
+          nullLabel={formatMessage(intl, MODULE_NAME, 'defaultValue.any')}
           withNull
           value={filterValue('status')}
           onChange={(value) => onChangeFilters([

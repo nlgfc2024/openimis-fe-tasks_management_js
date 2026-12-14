@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   Searcher,
@@ -9,10 +10,11 @@ import {
 } from '@openimis/fe-core';
 import { DEFAULT_PAGE_SIZE, ROWS_PER_PAGE_OPTIONS, TASK_STATUS, TASK_ROUTE } from '../constants';
 import { fetchTaskHistory } from '../actions';
-import trimBusinessEvent from '../utils/trimBusinessEvent';
+import formatTaskSource from '../utils/formatTaskSource';
 import TaskHistoryFilter from './TaskHistoryFilter';
 
-function TaskHistorySearcher({ showFilters = true, taskId }) {
+function TaskHistorySearcher({ showFilters = true, taskId, rights = [] }) {
+  const intl = useIntl();
   const history = useHistory();
   const modulesManager = useModulesManager();
   const dispatch = useDispatch();
@@ -46,7 +48,6 @@ function TaskHistorySearcher({ showFilters = true, taskId }) {
   const headers = () => {
     const headers = [
       'task.source',
-      'task.type',
       'task.entity',
       'task.assignee',
       'task.version',
@@ -57,19 +58,17 @@ function TaskHistorySearcher({ showFilters = true, taskId }) {
   };
 
   const sorts = () => [
-    ['source', true],
-    ['type', false],
-    ['businessStatus', true],
-    ['taskGroup', true],
+    null,
+    null,
+    ['task_group__code', true],
     ['version', true],
     ['dateUpdated', true],
     ['status', true],
   ];
 
   const itemFormatters = () => [
-    (taskHistory) => taskHistory.source,
-    (taskHistory) => trimBusinessEvent(taskHistory.businessEvent),
-    (taskHistory) => taskHistory.businessStatus,
+    (taskHistory) => formatTaskSource(intl, taskHistory.source),
+    (taskHistory) => taskHistory.entityString,
     (taskHistory) => taskHistory?.taskGroup?.code,
     (taskHistory) => taskHistory.version,
     (taskHistory) => formatDateTimeFromISO(taskHistory?.dateUpdated),
@@ -115,7 +114,7 @@ function TaskHistorySearcher({ showFilters = true, taskId }) {
         taskHistoryTotalCount,
       })}
       headers={headers}
-      columnWidths={['14%', '18%', '24%', '14%', '8%', '16%', undefined]}
+      columnWidths={['32%', '24%', '12%', '8%', '16%', undefined]}
       itemFormatters={itemFormatters}
       sorts={sorts}
       rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
